@@ -20,9 +20,14 @@ import 'pages/profile_page.dart';
 import 'pages/splash_video_page.dart';
 import 'pages/admin_panel_page.dart';
 import 'services/notification_service.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Hive.initFlutter();
+
+  await Hive.openBox('saved_articles');
 
   await Supabase.initialize(
     url: 'https://jvfufpdtakovwuhkwdff.supabase.co',

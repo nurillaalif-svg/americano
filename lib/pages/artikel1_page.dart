@@ -1,5 +1,6 @@
   import 'package:flutter/material.dart';
   import 'package:iconsax/iconsax.dart';
+  import 'package:hive_flutter/hive_flutter.dart';
 
   class Artikel1Page extends StatefulWidget {
     const Artikel1Page({super.key});
@@ -9,6 +10,16 @@
 
   class _Artikel1PageState extends State<Artikel1Page> {
     bool _isLiked = false;
+    bool _isBookmarked = false;
+
+    @override
+    void initState() {
+      super.initState();
+
+      final box = Hive.box('saved_articles');
+
+  _isBookmarked = box.get('artikel1', defaultValue: false);
+}
 
     @override
     Widget build(BuildContext context) {
@@ -137,7 +148,34 @@
                     ),
                   ),
                   const SizedBox(width: 16),
-                  const Icon(Icons.bookmark_border, size: 28),
+                  IconButton(
+                    onPressed: () {
+                      setState(() {
+                        _isBookmarked = !_isBookmarked;
+                      });
+
+                    final box = Hive.box('saved_articles');
+
+                    if (_isBookmarked) {
+                      box.put('artikel1', {
+    'title':
+        'Pertemuan bilateral Indonesia - Norwegia bahas solusi sampah plastik',
+    'image': 'assets/artikel_1.png',
+  });
+                    } else {
+                      box.delete('artikel1');
+                    }
+                      },
+                icon: Icon(
+                  _isBookmarked
+                     ? Icons.bookmark
+                     : Icons.bookmark_border,
+                  size: 28,
+                  color: _isBookmarked
+                     ? const Color(0xFF3E472D)
+                     : Colors.black,
+  ),
+),
                   const SizedBox(width: 16),
                   const Icon(Icons.share, size: 28),
                 ],

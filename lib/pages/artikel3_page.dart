@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class Artikel3Page extends StatefulWidget {
   const Artikel3Page({super.key});
@@ -9,6 +10,17 @@ class Artikel3Page extends StatefulWidget {
 
 class _Artikel3PageState extends State<Artikel3Page> {
   bool _isLiked = false;
+  bool _isBookmarked = false;
+
+  @override
+  void initState() {
+  super.initState();
+
+  final box = Hive.box('saved_articles');
+
+      _isBookmarked =
+      box.get('artikel3') != null;
+}
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +146,33 @@ class _Artikel3PageState extends State<Artikel3Page> {
                     ),
                   ),
                   const SizedBox(width: 16),
-                  const Icon(Icons.bookmark_border, size: 28),
+                  IconButton(
+                    onPressed: () {
+                      setState(() {
+                      _isBookmarked = !_isBookmarked;
+                    });
+
+                   final box = Hive.box('saved_articles');
+
+                  if (_isBookmarked) {
+                    box.put('artikel3', {
+                      'title': 'Pemkot Bandung membangun empat insinerator baru atasi masalah sampah',
+                      'image': 'assets/artikel_3.png',
+                    });
+                  } else {
+                     box.delete('artikel3');
+                  }
+                },
+                    icon: Icon(
+                       _isBookmarked
+                           ? Icons.bookmark
+                           : Icons.bookmark_border,
+                       size: 28,
+                       color: _isBookmarked
+                           ? const Color(0xFF3E472D)
+                           : Colors.black,
+  ),
+),
                   const SizedBox(width: 16),
                   const Icon(Icons.share, size: 28),
                 ],

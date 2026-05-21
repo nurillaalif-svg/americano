@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:hive/hive.dart';
 
 class Artikel2Page extends StatefulWidget {
   const Artikel2Page({super.key});
@@ -9,6 +10,17 @@ class Artikel2Page extends StatefulWidget {
 
 class _Artikel2PageState extends State<Artikel2Page> {
   bool _isLiked = false;
+  bool _isBookmarked = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    final box = Hive.box('saved_articles');
+
+  _isBookmarked =
+      box.get('artikel2') != null;
+}
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +146,33 @@ class _Artikel2PageState extends State<Artikel2Page> {
                     ),
                   ),
                   const SizedBox(width: 16),
-                  const Icon(Icons.bookmark_border, size: 28),
+                  IconButton(
+                     onPressed: () {
+                     setState(() {
+                      _isBookmarked = !_isBookmarked;
+                         });
+
+                  final box = Hive.box('saved_articles');
+
+                   if (_isBookmarked) {
+                     box.put('artikel2', {
+                         'title': 'Kelola Sampah Tingkat Lokal, Bank Sampah RW 01 Boponter Resmi Beroperasi',
+                         'image': 'assets/artikel_2.png',
+                     });
+                   } else {
+                     box.delete('artikel2');
+                   }
+                 },
+                   icon: Icon(
+                    _isBookmarked
+                    ? Icons.bookmark
+                    : Icons.bookmark_border,
+                   size: 28,
+                  color: _isBookmarked
+                      ? const Color(0xFF3E472D)
+                      : Colors.black,
+  ),
+),
                   const SizedBox(width: 16),
                   const Icon(Icons.share, size: 28),
                 ],

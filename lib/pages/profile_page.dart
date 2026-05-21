@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'data_profile.dart';
 import 'reset_password_page.dart';
+import 'save_artikel_page.dart';
 
 class ProfilePage extends StatefulWidget {
   final ValueChanged<int>? onChangeTab;
@@ -183,7 +184,14 @@ class _ProfilePageState extends State<ProfilePage> {
                           );
                         }),
 
-                        menuItem(Icons.bookmark, "Save Artikel", () {}),
+                        menuItem(Icons.bookmark, "Save Artikel", () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const SaveArtikelPage(),
+    ),
+  );
+}),
 
                         menuItem(Icons.logout, "Logout", () => _handleLogout(context)),
                       ],
